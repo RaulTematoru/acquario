@@ -1,42 +1,111 @@
-<div class=" flex flex-col w-full">
-<div class="navbar bg-base-100  shadow-sm ">
-  <div class="navbar-start">
-    <div class="dropdown">
-      <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
+<div class="flex flex-col w-full relative">
+  <!-- Sfondo decorativo a tema acquario -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-3xl">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 right-1/4 w-[30rem] h-[30rem] bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20 transition-all hover:bg-white/80">
+    <div class="navbar-start">
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
+        </div>
+        <ul tabindex="-1" class="menu menu-sm dropdown-content bg-white/95 backdrop-blur-xl rounded-box z-[1] mt-3 w-52 p-2 shadow-xl border border-blue-50 text-blue-900 font-medium">
+          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">Homepage</a></li>
+          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">Portfolio</a></li>
+          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">About</a></li>
+        </ul>
       </div>
-      <ul
-        tabindex="-1"
-        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-        <li><a>Homepage</a></li>
-        <li><a>Portfolio</a></li>
-        <li><a>About</a></li>
-      </ul>
+    </div>
+    <div class="navbar-center hidden sm:flex">
+      <a class="btn btn-ghost text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-500 tracking-wide hover:scale-105 transition-transform">AcquaDesign</a>
+    </div>
+    <div class="navbar-end gap-1">
+      <div class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100 relative indicator">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
+        <span class="badge badge-sm badge-info absolute top-1 right-1 border-white text-white scale-75">8</span>
+      </div>
+      <button class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg>
+      </button>
+      <button class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
+        <div class="indicator">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /> </svg>
+          <span class="badge badge-xs badge-info indicator-item shadow-sm"></span>
+        </div>
+      </button>
     </div>
   </div>
-  <div class="navbar-center">
-    <a class="btn btn-ghost text-xl">daisyUI</a>
+  
+  <div class="navbar-center sm:hidden flex justify-center w-full -mt-2 mb-4">
+    <a class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-500 tracking-wide">AcquaDesign</a>
   </div>
-  <div class="navbar-end">
- <div class="indicator hover:bg-gray-200 rounded-full p-3">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
-          <span class="badge badge-sm indicator-item">8</span>
-        </div>
-    <button class="btn btn-ghost btn-circle">
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg>
-    </button>
-    <button class="btn btn-ghost btn-circle">
-      <div class="indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /> </svg>
-        <span class="badge badge-xs badge-primary indicator-item"></span>
+
+  <!-- Hero Section -->
+  <div class="flex flex-col lg:flex-row w-full mt-12 lg:mt-24 items-center justify-between gap-16 lg:gap-8 z-10 px-4 lg:px-10 pb-20">
+    <div class="flex-1 max-w-2xl text-center lg:text-left space-y-8 animate-fade-in-up">
+      <h1 class="text-5xl lg:text-6xl xl:text-7xl font-extrabold tracking-tight text-slate-800 leading-[1.1]">
+        Acquari D'autore: <br />
+        <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-blue-700">dove la natura</span><br />
+        incontra il design
+      </h1>
+      <p class="text-lg lg:text-xl text-slate-600 font-medium max-w-xl mx-auto lg:mx-0 leading-relaxed">
+        Trasforma i tuoi ambienti con ecosistemi acquatici su misura. Progettiamo e realizziamo acquari che sono vere e proprie opere d'arte viventi, portando la serenità della natura nel tuo spazio.
+      </p>
+      <div class="pt-6 flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+        <button class="btn bg-blue-600 hover:bg-blue-700 text-white border-none rounded-full px-8 shadow-lg shadow-blue-500/30 transition-transform hover:scale-105">Scopri i Progetti</button>
+        <button class="btn btn-outline border-blue-200 text-blue-700 hover:bg-blue-50 hover:border-blue-300 rounded-full px-8 transition-transform hover:scale-105">Prenota Consulenza</button>
       </div>
-    </button>
+    </div>
+    
+    <div class="flex-1 w-full max-w-lg lg:max-w-xl group relative mt-10 lg:mt-0 xl:mr-10">
+      <!-- Decorazione circolare animata dietro l'immagine -->
+      <div class="absolute inset-0 bg-gradient-to-tr from-cyan-400 to-blue-600 rounded-[3rem] rotate-6 opacity-40 mix-blend-multiply group-hover:rotate-12 group-hover:scale-105 transition-all duration-700 ease-in-out blur-xl"></div>
+      
+      <!-- Immagine principale -->
+      <img 
+        class="relative w-full h-auto object-cover rounded-[2.5rem] shadow-2xl transition-all duration-700 ease-out transform group-hover:-translate-y-4 group-hover:scale-[1.02] border border-white/40" 
+        src="https://www.melikaquarium.com/wp-content/uploads/2023/04/Courmayeur9.jpg" 
+        alt="Acquario d'autore di design"
+      />
+      
+      <!-- Piccolo badge fluttuante -->
+      <div class="absolute -bottom-8 lg:-bottom-12 -left-4 lg:-left-12 bg-white/90 backdrop-blur-md p-4 rounded-3xl shadow-2xl border border-white/60 flex items-center gap-4 transform transition-transform duration-500 group-hover:-translate-y-3 group-hover:scale-105 z-20">
+        <div class="bg-blue-100 p-3 rounded-full text-blue-600 shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>
+        </div>
+        <div class="pr-2">
+          <p class="text-sm font-extrabold text-slate-800">Design Premium</p>
+          <p class="text-xs font-medium text-blue-600">Ecosistemi su Misura</p>
+        </div>
+      </div>
+
+       <!-- Secondo badge fluttuante -->
+       <div class="absolute -top-6 -right-4 bg-white/90 backdrop-blur-md px-5 py-3 rounded-full shadow-2xl border border-white/60 flex items-center gap-2 transform transition-transform duration-500 delay-100 group-hover:-translate-y-2 group-hover:scale-105 z-20">
+        <span class="relative flex h-3 w-3">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
+        </span>
+        <p class="text-xs font-bold text-slate-700">Preventivo Gratuito</p>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="flex w-full mt-60 transition duration-300 ">
-  <div class="card rounded-box grid h-20 grow place-items-center mr-20 text-6xl max-w-[800px] mt-[125px] transition hover:scale-120 justify-center font-bold">Acquari D'autore: dove la natura incontra il design</div>
-  <div class="card rounded-box grid h-20 grow place-items-center"><img class="max-w-[75%] rounded-4xl transition hover:scale-120 " src=" https://www.melikaquarium.com/wp-content/uploads/2023/04/Courmayeur9.jpg" /></div>
-</div>
-
-</div>
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
