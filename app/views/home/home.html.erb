@@ -1,4 +1,4 @@
-<div class="flex flex-col w-full relative">
+<div class="flex flex-col w-full relative p-10">
   <!-- Sfondo decorativo a tema acquario -->
   <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-3xl">
     <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl"></div>
@@ -6,7 +6,7 @@
   </div>
 
   <!-- Navbar -->
-  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20 transition-all hover:bg-white/80">
+  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20 transition-all hover:bg-white/80 ">
     <div class="navbar-start">
       <div class="dropdown">
         <div tabindex="0" role="button" class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
@@ -92,7 +92,111 @@
       </div>
     </div>
   </div>
+
+  <!-- Top Sellers Section -->
+  <div class="w-full px-4 lg:px-10 py-16 z-10 mt-4 lg:mt-8">
+    <div class="text-center mb-12 animate-fade-in-up" style="animation-delay: 0.2s;">
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-800 to-slate-600 tracking-tight pb-2">Top Sellers</h2>
+      <p class="text-slate-500 mt-4 text-lg font-medium">I nostri ecosistemi più amati e richiesti per il tuo spazio.</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+      <!-- Card 1 -->
+      <div class="card bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/60 group rounded-[2rem] animate-fade-in-up" style="animation-delay: 0.3s;">
+        <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem]">
+          <img src="https://sanilu.ch/cdn/shop/products/208921_720x.jpg?v=1705932133" alt="Acquario Zen" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute top-8 right-8 bg-red-500/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur-sm border border-red-400/50">HOT</div>
+        </figure>
+        <div class="card-body items-center text-center p-8">
+          <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Zen Nano</h3>
+          <p class="text-sm text-slate-600 mt-2 mb-4 leading-relaxed">Perfetto per la scrivania o piccoli spazi, porta la calma zen nel tuo ambiente quotidiano.</p>
+          <button class="btn w-full bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border-none transition-colors rounded-2xl shadow-sm">Scopri di più</button>
+        </div>
+      </div>
+      
+      <!-- Card 2 (In evidenza) -->
+      <div class="card bg-white/80 backdrop-blur-md shadow-2xl hover:shadow-indigo-500/20 transition-all duration-300 border border-white/80 group rounded-[2rem] transform md:-translate-y-4 relative overflow-hidden animate-fade-in-up" style="animation-delay: 0.4s;">
+        <div class="absolute inset-0 bg-gradient-to-tr from-blue-50 to-transparent opacity-50 z-0"></div>
+        <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem] z-10">
+          <img src="https://images-eu.ssl-images-amazon.com/images/I/51gL6I2L4IL._AC_UL495_SR435,495_.jpg" alt="Acquario Reef" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700 shadow-md" />
+          <div class="absolute top-8 right-8 bg-amber-400 text-amber-950 text-xs font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur-sm border border-amber-300/50">PREMIUM</div>
+        </figure>
+        <div class="card-body items-center text-center p-8 z-10">
+          <div class="flex items-center gap-1 mb-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-amber-400" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span class="text-xs font-bold text-amber-500 tracking-wider">BEST SELLER</span>
+          </div>
+          <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Ocean Reef Pro</h3>
+          <p class="text-sm text-slate-600 mt-2 mb-4 leading-relaxed">Il sistema completo per appassionati. Un pezzo di barriera corallina nel tuo salotto.</p>
+          <button class="btn w-full bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/30 border-none transition-colors rounded-2xl">Scopri di più</button>
+        </div>
+      </div>
+      
+      <!-- Card 3 -->
+      <div class="card bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/60 group rounded-[2rem] animate-fade-in-up" style="animation-delay: 0.5s;">
+        <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem]">
+          <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=600&h=400&fit=crop" alt="Acquario Planted" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <div class="absolute top-8 right-8 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur-sm border border-emerald-400/50">NEW</div>
+        </figure>
+        <div class="card-body items-center text-center p-8">
+          <h3 class="text-2xl font-bold text-slate-800 tracking-tight">Amazonia</h3>
+          <p class="text-sm text-slate-600 mt-2 mb-4 leading-relaxed">Aquascape rigoglioso e vitale. Design ispirato alle foreste pluviali per un relax totale.</p>
+          <button class="btn w-full bg-blue-50 text-blue-700 hover:bg-blue-600 hover:text-white border-none transition-colors rounded-2xl shadow-sm">Scopri di più</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  
 </div>
+
+<!-- Footer Full Width -->
+<footer class="w-full bg-slate-800 text-slate-300 mt-20 border-t border-slate-700">
+  <div class="footer p-10 max-w-7xl mx-auto flex flex-col md:flex-row justify-between w-full">
+    <aside class="mb-6 md:mb-0">
+      <div class="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300 tracking-wide mb-2">AcquaDesign</div>
+      <p class="font-medium text-slate-400 leading-relaxed max-w-xs">
+        Trasformiamo gli spazi in ecosistemi.<br/>Portiamo la serenità della natura nella tua quotidianità dal 2010.
+      </p>
+    </aside> 
+    <nav class="mb-6 md:mb-0">
+      <h6 class="footer-title text-slate-100 opacity-90 tracking-wider">Servizi</h6> 
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Progettazione su Misura</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Manutenzione Periodica</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Consulenza Tecnica</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Allestimento Interni</a>
+    </nav> 
+    <nav class="mb-6 md:mb-0">
+      <h6 class="footer-title text-slate-100 opacity-90 tracking-wider">Azienda</h6> 
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Chi Siamo</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Il Nostro Team</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Portfolio Progetti</a>
+      <a class="link link-hover hover:text-cyan-400 transition-colors">Lavora con Noi</a>
+    </nav> 
+    <nav>
+      <h6 class="footer-title text-slate-100 opacity-90 tracking-wider">Seguici</h6> 
+      <div class="flex gap-4 mt-2">
+        <a class="text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer transform hover:scale-110">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+        </a>
+        <a class="text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer transform hover:scale-110">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path></svg>
+        </a>
+        <a class="text-slate-400 hover:text-cyan-400 transition-colors cursor-pointer transform hover:scale-110">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" class="fill-current"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg>
+        </a>
+      </div>
+    </nav>
+  </div>
+  <div class="footer footer-center p-6 bg-slate-900 border-t border-slate-700 text-slate-400 w-full">
+    <aside>
+      <p class="font-medium text-sm">Copyright &copy; <%= Time.current.year %> - Tutti i diritti riservati da AcquaDesign S.r.l.</p>
+    </aside>
+  </div>
+</footer>
+
 
 <style>
   @keyframes fadeInUp {
