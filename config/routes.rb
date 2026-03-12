@@ -15,4 +15,5 @@ Rails.application.routes.draw do
   get "assistenza", to: "home#assistenza"
   get "carrello", to: "home#carrello"
   get "prodotti", to: "home#prodotti"
+  get "guida", to: "home#guida"
 end

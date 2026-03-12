@@ -1,0 +1,178 @@
+<div class="flex flex-col w-full relative p-6 lg:p-10 min-h-screen">
+  <!-- Sfondo decorativo -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-[3rem]">
+    <div class="absolute top-40 left-10 w-72 h-72 bg-emerald-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-40 right-10 w-96 h-96 bg-cyan-300/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <%= render 'home/navbar' %>
+
+  <div class="max-w-4xl mx-auto w-full mt-12 lg:mt-16 z-10 space-y-12 pb-20">
+    <!-- Header -->
+    <div class="text-center space-y-4 animate-fade-in-up">
+      <h1 class="text-4xl lg:text-5xl md:text-6xl font-black tracking-tight text-slate-800">
+        Guida Pratica all'<span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Acquario Perfetto</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-slate-500 font-medium max-w-2xl mx-auto italic">
+        "Tutto ciò che devi sapere per allestire e mantenere un ecosistema sano e rigoglioso."
+      </p>
+    </div>
+
+    <!-- Content Blocks -->
+    <div class="space-y-10 animate-fade-in-up" style="animation-delay: 0.2s;">
+      
+      <!-- Introduzione -->
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-100">
+        <div class="flex gap-6 items-start">
+          <div class="bg-blue-100 text-blue-600 p-4 rounded-2xl hidden md:block">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-8 h-8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+            </svg>
+          </div>
+          <div class="space-y-4 text-slate-600 leading-relaxed font-medium">
+            <h2 class="text-2xl font-bold text-slate-800 mb-4 block md:hidden">Benvenuto nella Guida</h2>
+            <p>
+              Benvenuto nella nostra guida completa! Creare un acquario di design non significa solo pensare all'estetica, ma comprendere le dinamiche chimiche e biologiche che rendono la vita possibile. Segui questi tre semplici passi per non commettere errori.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sezione 1: Allestimento -->
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-100 transform transition-all hover:-translate-y-1 hover:shadow-2xl">
+        <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+          <span class="bg-blue-100 text-blue-600 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black">1</span>
+          Allestimento Iniziale
+        </h2>
+        <div class="space-y-4 text-slate-600 leading-relaxed font-medium text-lg">
+          <p>
+            Prima di inserire l'acqua, posiziona l'acquario su un mobile solido e livellato. Stendi uno strato di <strong>substrato fertile</strong> se prevedi piante vere, ricoprendolo con uno strato di ghiaia o sabbia inerte.
+          </p>
+          <p>
+            Posiziona i tuoi arredi (rocce, legni) creando nascondigli naturali e assicurandoti della stabilità del layout (hardscape). Successivamente, riempi lentamente la vasca versando l'acqua su un piattino, per evitare di smuovere i fondali.
+          </p>
+          <div class="bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl p-6 mt-6 border border-amber-200 flex flex-col md:flex-row gap-4 items-start shadow-inner">
+            <div class="bg-amber-500 text-white p-2 rounded-full shrink-0 mt-1">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-amber-900 mb-1">Attenzione Costante!</h4>
+              <p class="text-amber-800">Non inserire i pesci il primo giorno! L'acquario deve prima "maturare" e completare il ciclo dell'azoto, permettendo la formazione dei batteri buoni. Questa fase dura in media 3-4 settimane. Sottovalutarla causerà picchi di ammoniaca tossici.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sezione 2: Il pH -->
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-100 transform transition-all hover:-translate-y-1 hover:shadow-2xl">
+        <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+          <span class="bg-cyan-100 text-cyan-600 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black">2</span>
+          L'Importanza del pH
+        </h2>
+        <div class="space-y-4 text-slate-600 leading-relaxed font-medium text-lg">
+          <p>
+            Il <strong>pH</strong> misura il livello di acidità o basicità dell'acqua in una scala da 0 a 14. Un valore di 7 indica pH neutro. Ogni specie ittica proviene da biotopi con valori specifici, bisogna quindi adattare l'acqua agli ospiti (e non viceversa!).
+          </p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 mb-4">
+            <div class="bg-blue-50/80 p-6 rounded-2xl border border-blue-100 text-center relative overflow-hidden group">
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-blue-400 group-hover:h-full transition-all duration-300 -z-10 opacity-10"></div>
+              <div class="text-3xl font-black text-blue-600 mb-2">6.0 - 7.0</div>
+              <p class="text-sm font-bold text-slate-700">Acqua Acida</p>
+              <p class="text-xs text-slate-500 mt-2">Ideale per pesci amazzonici come Discus, Neon, e pesci gatto (Corydoras).</p>
+            </div>
+            
+            <div class="bg-teal-50/80 p-6 rounded-2xl border border-teal-100 text-center relative overflow-hidden group">
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-teal-400 group-hover:h-full transition-all duration-300 -z-10 opacity-10"></div>
+              <div class="text-3xl font-black text-teal-600 mb-2">7.0 - 7.5</div>
+              <p class="text-sm font-bold text-slate-700">Acqua Neutra</p>
+              <p class="text-xs text-slate-500 mt-2">Perfetta per pesci di comunità molto facili come Guppy, Platy, Portaspada.</p>
+            </div>
+            
+            <div class="bg-indigo-50/80 p-6 rounded-2xl border border-indigo-100 text-center relative overflow-hidden group">
+              <div class="absolute inset-x-0 bottom-0 h-1 bg-indigo-400 group-hover:h-full transition-all duration-300 -z-10 opacity-10"></div>
+              <div class="text-3xl font-black text-indigo-600 mb-2">7.5 - 8.5</div>
+              <p class="text-sm font-bold text-slate-700">Acqua Basica</p>
+              <p class="text-xs text-slate-500 mt-2">Richiesta dai Ciclidi dei Grandi Laghi Africani (Malawi, Tanganica).</p>
+            </div>
+          </div>
+          
+          <p class="mt-4 bg-slate-50 p-4 rounded-xl text-sm border-l-4 border-slate-300">
+            <strong>Consiglio Pro:</strong> Sbalzi improvvisi di pH sono molto più dannosi di un valore stabile ma leggermente imperfetto. Testa il pH regolarmente.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sezione 3: Manutenzione -->
+      <div class="bg-white/80 backdrop-blur-md rounded-3xl p-8 lg:p-12 shadow-xl border border-slate-100 transform transition-all hover:-translate-y-1 hover:shadow-2xl">
+        <h2 class="text-3xl font-bold text-slate-800 mb-6 flex items-center gap-3">
+          <span class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-2xl flex items-center justify-center text-2xl font-black">3</span>
+          Manutenzione Ordinaria
+        </h2>
+        <div class="space-y-4 text-slate-600 leading-relaxed font-medium">
+          <p class="text-lg">Un acquario bellissimo richiede dedizione, ma la manutenzione non è difficile se fatta con regolarità. Ecco un semplice schema per mantenerti in rotta.</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+            <div class="bg-white border-2 border-slate-100 rounded-2xl p-6 shadow-sm hover:border-emerald-200 transition-colors">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="bg-emerald-100 p-2 rounded-lg text-emerald-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
+                </div>
+                <h4 class="font-black text-xl text-slate-800">Piano Settimanale</h4>
+              </div>
+              <ul class="text-md space-y-3 text-slate-600">
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-1">✓</span>
+                  <span>Cambia il 10-20% dell'acqua sfondando (pulendo) il fondale con un sifone apposito.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-1">✓</span>
+                  <span>Pulisci i vetri interni dalle leggere formazioni algali con una calamita.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-emerald-500 mt-1">✓</span>
+                  <span>Controlla la salute e vivacità generale dei tuoi pesci.</span>
+                </li>
+              </ul>
+            </div>
+            
+            <div class="bg-white border-2 border-slate-100 rounded-2xl p-6 shadow-sm hover:border-blue-200 transition-colors">
+              <div class="flex items-center gap-2 mb-4">
+                <div class="bg-blue-100 p-2 rounded-lg text-blue-600">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                </div>
+                <h4 class="font-black text-xl text-slate-800">Piano Mensile</h4>
+              </div>
+              <ul class="text-md space-y-3 text-slate-600">
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">✓</span>
+                  <span><strong>Regola d'Oro:</strong> Sciacqua le spugne del filtro SOLO nell'acqua sporca dell'acquario appena aspirata, MAI nel lavandino, per non uccidere i batteri.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">✓</span>
+                  <span>Sostituisci o rabbocca resine o carboni attivi se li utilizzi (max durata 20 gg).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-blue-500 mt-1">✓</span>
+                  <span>Esegui un test chimico completo (pH, NO2, NO3).</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
