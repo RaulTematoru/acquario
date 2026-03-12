@@ -6,42 +6,8 @@
   </div>
 
   <!-- Navbar -->
-  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20 transition-all hover:bg-white/80 ">
-    <div class="navbar-start">
-      <div class="dropdown">
-        <div tabindex="0" role="button" class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" /> </svg>
-        </div>
-        <ul tabindex="-1" class="menu menu-sm dropdown-content bg-white/95 backdrop-blur-xl rounded-box z-[1] mt-3 w-52 p-2 shadow-xl border border-blue-50 text-blue-900 font-medium">
-          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">Homepage</a></li>
-          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">Portfolio</a></li>
-          <li><a class="hover:text-blue-600 hover:bg-blue-50 transition-colors">About</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="navbar-center hidden sm:flex">
-      <a class="btn btn-ghost text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-500 tracking-wide hover:scale-105 transition-transform">AcquaDesign</a>
-    </div>
-    <div class="navbar-end gap-1">
-      <div class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100 relative indicator">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /> </svg>
-        <span class="badge badge-sm badge-info absolute top-1 right-1 border-white text-white scale-75">8</span>
-      </div>
-      <button class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /> </svg>
-      </button>
-      <button class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
-        <div class="indicator">
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /> </svg>
-          <span class="badge badge-xs badge-info indicator-item shadow-sm"></span>
-        </div>
-      </button>
-    </div>
-  </div>
-  
-  <div class="navbar-center sm:hidden flex justify-center w-full -mt-2 mb-4">
-    <a class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-cyan-500 tracking-wide">AcquaDesign</a>
-  </div>
+  <%= render 'home/navbar' %>
+
 
   <!-- Hero Section -->
   <div class="flex flex-col lg:flex-row w-full mt-12 lg:mt-24 items-center justify-between gap-16 lg:gap-8 z-10 px-4 lg:px-10 pb-20">
@@ -104,7 +70,7 @@
       <!-- Card 1 -->
       <div class="card bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/60 group rounded-[2rem] animate-fade-in-up" style="animation-delay: 0.3s;">
         <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem]">
-          <img src="https://sanilu.ch/cdn/shop/products/208921_720x.jpg?v=1705932133" alt="Acquario Zen" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700" />
+          <img src="https://sanilu.ch/cdn/shop/products/208921_720x.jpg?v=1705932133" alt="Acquario Zen" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700 " />
           <div class="absolute top-8 right-8 bg-red-500/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur-sm border border-red-400/50">HOT</div>
         </figure>
         <div class="card-body items-center text-center p-8">
@@ -135,8 +101,8 @@
       </div>
       
       <!-- Card 3 -->
-      <div class="card bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/60 group rounded-[2rem] animate-fade-in-up" style="animation-delay: 0.5s;">
-        <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem]">
+      <div class="card  bg-white/60 backdrop-blur-md shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/60 group rounded-[2rem] animate-fade-in-up" style="animation-delay: 0.5s;">
+        <figure class="px-5 pt-5 overflow-hidden relative rounded-t-[2rem] ">
           <img src="https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=600&h=400&fit=crop" alt="Acquario Planted" class="rounded-[1.5rem] h-56 w-full object-cover group-hover:scale-105 transition-transform duration-700" />
           <div class="absolute top-8 right-8 bg-emerald-500/90 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg backdrop-blur-sm border border-emerald-400/50">NEW</div>
         </figure>
@@ -147,6 +113,51 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Maintenance Kits Section -->
+  <div class="w-full px-4 lg:px-10 py-16 z-10 bg-linear-to-b from-transparent to-blue-50/30 rounded-[4rem]">
+    <div class="text-center mb-12 animate-fade-in-up" style="animation-delay: 0.6s;">
+      <h2 class="text-4xl lg:text-5xl font-extrabold text-transparent bg-clip-text bg-linear-to-r from-slate-800 to-slate-600 tracking-tight pb-2">Kit di Manutenzione</h2>
+      <p class="text-slate-500 mt-4 text-lg font-medium max-w-2xl mx-auto">Soluzioni professionali per garantire la longevità e la salute del tuo ecosistema acquatico.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 max-w-6xl mx-auto">
+      <!-- Kit Avviamento -->
+      <div class="card lg:card-side bg-white/70 backdrop-blur-xl shadow-2xl border border-white/80 rounded-[3rem] overflow-hidden group animate-fade-in-up" style="animation-delay: 0.7s;">
+        <figure class="lg:w-1/2 overflow-hidden relative">
+          <%= image_tag "kit-avviamento.png", alt: "Kit Avviamento", class: "h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" %>
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-blue-900/20 to-transparent"></div>
+        </figure>
+        <div class="card-body lg:w-1/2 p-10 justify-center">
+          <div class="badge badge-info gap-2 mb-4 py-3 px-4 font-bold text-white border-none">FONDAMENTALE</div>
+          <h3 class="card-title text-3xl font-extrabold text-slate-800 mb-2">Kit Avviamento</h3>
+          <p class="text-slate-600 leading-relaxed font-medium">
+            Include <strong>biocondizionatore</strong> e <strong>attivatore batterico</strong>. Indispensabile per stabilizzare il ciclo dell'azoto ed evitare rischi per i tuoi pesci nei primi giorni.
+          </p>
+          <div class="card-actions mt-8">
+            <button class="btn btn-primary bg-blue-600 hover:bg-blue-700 border-none rounded-2xl px-8 text-white font-bold shadow-lg shadow-blue-500/20">Aggiungi al Carrello</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kit Osmosi -->
+      <div class="card lg:card-side bg-white/70 backdrop-blur-xl shadow-2xl border border-white/80 rounded-[3rem] overflow-hidden group animate-fade-in-up" style="animation-delay: 0.8s;">
+        <figure class="lg:w-1/2 overflow-hidden relative">
+          <%= image_tag "kit-osmosi.png", alt: "Kit Osmosi", class: "h-full w-full object-cover transition-transform duration-700 group-hover:scale-110" %>
+          <div class="absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-cyan-900/20 to-transparent"></div>
+        </figure>
+        <div class="card-body lg:w-1/2 p-10 justify-center">
+          <div class="badge bg-cyan-500 gap-2 mb-4 py-3 px-4 font-bold text-white border-none">PER ESPERTI</div>
+          <h3 class="card-title text-3xl font-extrabold text-slate-800 mb-2">Kit Osmosi</h3>
+          <p class="text-slate-600 leading-relaxed font-medium">
+            Ideale per chi alleva <strong>Discus</strong>. Garantisce un pH stabile tra 6.5 e 7.5, abbattendo la durezza eccessiva dell'acqua di rubinetto tramite osmosi inversa.
+          </p>
+          <div class="card-actions mt-8">
+            <button class="btn bg-cyan-600 hover:bg-cyan-700 border-none rounded-2xl px-8 text-white font-bold shadow-lg shadow-cyan-500/20">Aggiungi al Carrello</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -157,15 +168,13 @@
       <p class="text-slate-500 mt-4 text-lg font-medium">Hai bisogno di aiuto? Il nostro team è a tua disposizione.</p>
     </div>
     <div class="animate-fade-in-up" style="animation-delay: 0.7s;">
-      <button class="btn bg-blue-600 hover:bg-blue-700 text-white border-none rounded-full px-12 py-4 h-auto text-lg shadow-lg shadow-blue-500/30 transition-all hover:scale-105">
+      <a href="assistenza" class="btn bg-blue-600 hover:bg-blue-700 text-white border-none rounded-full px-12 py-4 h-auto text-lg shadow-lg shadow-blue-500/30 transition-all hover:scale-105">
         Contattaci
-      </button>
+      </a>
     </div>
   </div>
   
 </div>
-
-
 
 
 <style>

@@ -1,0 +1,222 @@
+<div class="flex flex-col w-full relative p-6 lg:p-10 min-h-screen">
+  <!-- Sfondo decorativo -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-3xl">
+    <div class="absolute top-20 right-1/4 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-1/4 w-120 h-120 bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <%= render 'home/navbar' %>
+
+  <div class="max-w-6xl mx-auto w-full mt-12 lg:mt-16 z-10 space-y-12">
+    <!-- Header -->
+    <div class="text-left space-y-4 animate-fade-in-up">
+      <h1 class="text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-800">
+        Il Tuo <span class="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">Carrello</span>
+      </h1>
+      <p class="text-lg text-slate-500 font-medium">Gestisci i tuoi ecosistemi e kit prima di procedere all'ordine.</p>
+    </div>
+
+    <div id="cart-container" class="grid grid-cols-1 xl:grid-cols-3 gap-10">
+      <!-- Elementi Carrello -->
+      <div id="cart-items" class="xl:col-span-2 space-y-6">
+        <!-- I prodotti verranno inseriti qui dinamicamente -->
+      </div>
+
+      <!-- Riepilogo -->
+      <div id="cart-summary" class="space-y-6 animate-fade-in-up" style="animation-delay: 0.4s;">
+        <div class="card bg-slate-800 shadow-2xl p-8 rounded-[3rem] text-slate-100 space-y-8">
+          <h3 class="text-2xl font-bold border-b border-slate-700 pb-4">Riepilogo Ordine</h3>
+          <div class="space-y-4 font-medium text-slate-400">
+            <div class="flex justify-between">
+              <span>Subtotale</span>
+              <span id="subtotal-display" class="text-slate-200">€ 0,00</span>
+            </div>
+            <div class="flex justify-between">
+              <span>Spedizione</span>
+              <span class="text-emerald-400 uppercase font-bold text-sm">Gratuita</span>
+            </div>
+          </div>
+          <div class="pt-4 border-t border-slate-700 flex justify-between items-end">
+            <span class="text-lg font-bold">Totale Ivato</span>
+            <span id="total-display" class="text-4xl font-black text-transparent bg-clip-text bg-linear-to-r from-blue-400 to-cyan-300">€ 0,00</span>
+          </div>
+          <button class="btn w-full bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-none text-white text-lg font-extrabold rounded-2xl h-16 shadow-lg shadow-blue-500/20 transition-all hover:scale-[1.02]">
+            Vai al Pagamento
+          </button>
+          <div class="flex items-center justify-center gap-2 text-xs text-slate-500 font-bold">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+            </svg>
+            Pagamento Sicuro al 100%
+          </div>
+        </div>
+        
+        <a href="/home" class="btn btn-ghost w-full text-blue-600 font-bold hover:bg-blue-50 rounded-2xl">
+          &larr; Continua lo Shopping
+        </a>
+      </div>
+    </div>
+
+    <!-- Empty Cart State (Hidden by default) -->
+    <div id="empty-cart-msg" class="hidden flex-col items-center justify-center space-y-8 py-20 animate-fade-in-up">
+      <div class="w-48 h-48 bg-blue-50 rounded-full flex items-center justify-center shadow-inner">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 text-blue-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+        </svg>
+      </div>
+      <div class="text-center space-y-3">
+        <h2 class="text-3xl font-bold text-slate-800">Il tuo carrello è vuoto</h2>
+        <p class="text-slate-500 font-medium">Sembra che tu non abbia ancora scelto il tuo prossimo ecosistema.</p>
+      </div>
+      <a href="/home" class="btn bg-blue-600 hover:bg-blue-700 text-white border-none rounded-2xl px-10 h-14 shadow-lg shadow-blue-500/20">
+        Esplora i Prodotti
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initCart() {
+      const cartItems = document.getElementById('cart-items');
+      if (!cartItems || cartItems.dataset.jsInitialized) {
+        if (cartItems) renderCart(); // Re-render if navigating back
+        return;
+      }
+
+      cartItems.addEventListener('click', (e) => {
+        const item = e.target.closest('.cart-item');
+        if (!item) return;
+
+        const qtySpan = item.querySelector('.qty-value');
+        let qty = parseInt(qtySpan.textContent);
+
+        if (e.target.closest('.increase-qty')) {
+          qty++;
+          qtySpan.textContent = qty;
+          updateTotals();
+        } else if (e.target.closest('.decrease-qty')) {
+          if (qty > 1) {
+            qty--;
+            qtySpan.textContent = qty;
+            updateTotals();
+          }
+        } else if (e.target.closest('.remove-item')) {
+          item.style.opacity = '0';
+          item.style.transform = 'translateX(20px)';
+          item.classList.add('transition-all', 'duration-300');
+          setTimeout(() => {
+            item.remove();
+            updateTotals();
+          }, 300);
+        }
+      });
+
+      cartItems.dataset.jsInitialized = "true";
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cart-items');
+      const cartContainer = document.getElementById('cart-container');
+      const emptyCartMsg = document.getElementById('empty-cart-msg');
+      
+      const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      
+      if (cart.length === 0) {
+        if (cartContainer) cartContainer.classList.add('hidden');
+        if (emptyCartMsg) emptyCartMsg.classList.remove('hidden');
+        if (emptyCartMsg) emptyCartMsg.classList.add('flex');
+        return;
+      }
+
+      if (cartContainer) cartContainer.classList.remove('hidden');
+      if (emptyCartMsg) emptyCartMsg.classList.add('hidden');
+
+      if (cartItems) {
+        cartItems.innerHTML = '';
+        cart.forEach((item, index) => {
+          const itemHtml = `
+            <div class="cart-item card bg-white/70 backdrop-blur-xl shadow-xl border border-white/60 p-6 rounded-[2.5rem] flex flex-row items-center gap-6 animate-fade-in-up" 
+                 style="animation-delay: ${0.05 * index}s;" 
+                 data-id="${item.id}" data-price="${item.price}">
+              <div class="w-24 h-24 lg:w-32 lg:h-32 rounded-3xl overflow-hidden shadow-inner shrink-0">
+                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover" />
+              </div>
+              <div class="grow space-y-1">
+                <div class="flex justify-between items-start">
+                  <h3 class="text-xl lg:text-2xl font-bold text-slate-800">${item.name}</h3>
+                  <button class="remove-item btn btn-ghost btn-circle btn-sm text-slate-400 hover:text-red-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                  </button>
+                </div>
+                <div class="flex justify-between items-center pt-4">
+                  <div class="flex items-center gap-4 bg-slate-100/50 rounded-2xl p-1 border border-slate-200">
+                    <button class="decrease-qty btn btn-ghost btn-xs text-slate-600">-</button>
+                    <span class="qty-value font-bold text-slate-800 w-4 text-center">${item.qty}</span>
+                    <button class="increase-qty btn btn-ghost btn-xs text-slate-600">+</button>
+                  </div>
+                  <p class="item-total text-xl font-extrabold text-blue-600">€ ${(item.price * item.qty).toFixed(2).replace('.', ',')}</p>
+                </div>
+              </div>
+            </div>
+          `;
+          cartItems.insertAdjacentHTML('beforeend', itemHtml);
+        });
+      }
+
+      updateTotals(false);
+    }
+
+    function updateTotals(save = true) {
+      const items = document.querySelectorAll('.cart-item');
+      let subtotal = 0;
+      let cart = [];
+
+      items.forEach(item => {
+        const id = item.dataset.id;
+        const price = parseFloat(item.dataset.price);
+        const qty = parseInt(item.querySelector('.qty-value').textContent);
+        const name = item.querySelector('h3').textContent;
+        const img = item.querySelector('img').src;
+        const itemTotal = price * qty;
+        
+        item.querySelector('.item-total').textContent = `€ ${itemTotal.toFixed(2).replace('.', ',')}`;
+        subtotal += itemTotal;
+        cart.push({ id, name, price, img, qty });
+      });
+
+      if (save) {
+        localStorage.setItem('cart', JSON.stringify(cart));
+        document.dispatchEvent(new CustomEvent('cartUpdated'));
+        if (cart.length === 0) renderCart();
+      }
+
+      const formattedTotal = `€ ${subtotal.toFixed(2).replace('.', ',')}`;
+      const subtotalDisplay = document.getElementById('subtotal-display');
+      const totalDisplay = document.getElementById('total-display');
+      if (subtotalDisplay) subtotalDisplay.textContent = formattedTotal;
+      if (totalDisplay) totalDisplay.textContent = formattedTotal;
+    }
+
+    document.addEventListener('turbo:load', initCart);
+  })();
+</script>
+
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
+

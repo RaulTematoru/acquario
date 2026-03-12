@@ -1,0 +1,129 @@
+<div class="flex flex-col w-full relative p-6 lg:p-10 min-h-screen">
+  <!-- Sfondo decorativo -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-[3rem]">
+    <div class="absolute top-40 left-10 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-40 right-10 w-96 h-96 bg-cyan-300/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <%= render 'home/navbar' %>
+
+  <div class="max-w-7xl mx-auto w-full mt-12 lg:mt-16 z-10 space-y-12">
+    <!-- Header -->
+    <div class="text-center space-y-4 animate-fade-in-up">
+      <h1 class="text-4xl lg:text-6xl font-black tracking-tight text-slate-800">
+        Esplora la nostra <span class="text-transparent bg-clip-text bg-linear-to-r from-blue-600 to-cyan-500">Collezione</span>
+      </h1>
+      <p class="text-lg lg:text-xl text-slate-500 font-medium max-w-2xl mx-auto italic">
+        "Un pezzo di natura oceanica direttamente nel tuo salotto."
+      </p>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+      <% 
+        prodotti = [
+          { id: 1, name: "Ocean Reef Pro", price: 849.00, desc: "Ecosistema marino completo con illuminazione smart.", img: "https://images.unsplash.com/photo-1522069169874-c58ec4b76be5?w=600" },
+          { id: 2, name: "Kit Avviamento", price: 45.00, desc: "Batteri e condizionatore per un ciclo dell'azoto sicuro.", img: "kit-avviamento.png" },
+          { id: 3, name: "Sistema Osmosi 3-Stadi", price: 129.00, desc: "Purezza massima per Discus e specie delicate.", img: "kit-osmosi.png" },
+          { id: 4, name: "Nano Tank Zen 30L", price: 199.00, desc: "Perfetto per aquascaping minimalista e gamberetti.", img: "https://sanilu.ch/cdn/shop/products/208921_720x.jpg" },
+          { id: 5, name: "Luce LED RGB-W", price: 89.00, desc: "Spettro completo per la crescita di piante esigenti.", img: "https://m.media-amazon.com/images/I/71N9Sj-4eHL._AC_SL1500_.jpg" },
+          { id: 6, name: "Filtro Esterno Crystal", price: 155.00, desc: "Silenziosità estrema e filtrazione meccanica superiore.", img: "https://m.media-amazon.com/images/I/61mO-p7C+pL._AC_SL1500_.jpg" },
+          { id: 7, name: "Kit CO2 Professionale", price: 210.00, desc: "Erogazione precisa per tappeti verdi rigogliosi.", img: "https://m.media-amazon.com/images/I/61Tf-KNo6iL._AC_SL1000_.jpg" },
+          { id: 8, name: "Mangime Premium Discus", price: 18.50, desc: "Formula alta proteina per colori vibranti.", img: "https://m.media-amazon.com/images/I/71F1o-nBq0L._AC_SL1500_.jpg" },
+          { id: 9, name: "Arredo Legno Driftwood", price: 34.00, desc: "Radici naturali selezionate per il tuo hardscape.", img: "https://images.unsplash.com/photo-1534710962475-10c94677341d?w=600" },
+          { id: 10, name: "Test Master Lab 10-in-1", price: 62.00, desc: "Monitoraggio completo dei parametri chimici.", img: "https://m.media-amazon.com/images/I/71fL9m6-kQL._AC_SL1500_.jpg" }
+        ]
+      %>
+
+      <% prodotti.each_with_index do |p, i| %>
+        <div class="product-card card bg-white shadow-xl hover:shadow-2xl transition-all duration-500 border border-slate-100 rounded-4xl overflow-hidden group animate-fade-in-up" 
+             style="animation-delay: <%= 0.1 * i %>s;"
+             data-id="<%= p[:id] %>" data-name="<%= p[:name] %>" data-price="<%= p[:price] %>" data-img="<%= p[:img].start_with?('http') ? p[:img] : asset_path(p[:img]) %>">
+          <figure class="h-64 overflow-hidden relative">
+            <% if p[:img].start_with?('http') %>
+              <img src="<%= p[:img] %>" alt="<%= p[:name] %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            <% else %>
+              <%= image_tag p[:img], alt: p[:name], class: "w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" %>
+            <% end %>
+            <div class="absolute inset-0 bg-blue-900/0 group-hover:bg-blue-900/10 transition-colors"></div>
+          </figure>
+          <div class="card-body p-8 space-y-4">
+            <div class="flex justify-between items-start">
+              <h3 class="text-xl font-bold text-slate-800 tracking-tight"><%= p[:name] %></h3>
+              <span class="text-xl font-black text-blue-600">€ <%= number_with_precision(p[:price], precision: 2) %></span>
+            </div>
+            <p class="text-slate-500 text-sm font-medium leading-relaxed text-pretty italic"><%= p[:desc] %></p>
+            <div class="card-actions pt-4">
+              <button class="add-to-cart-btn btn w-full bg-slate-800 hover:bg-blue-600 text-white border-none rounded-xl h-14 font-extrabold shadow-lg shadow-slate-200 transition-all hover:-translate-y-1">
+                Aggiungi al Carrello
+              </button>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    function initProducts() {
+      const grid = document.querySelector('.grid.grid-cols-1');
+      if (!grid || grid.dataset.jsInitialized) return;
+      
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('.add-to-cart-btn');
+        if (!btn) return;
+
+        const card = btn.closest('.product-card');
+        const product = {
+          id: card.dataset.id,
+          name: card.dataset.name,
+          price: parseFloat(card.dataset.price),
+          img: card.dataset.img,
+          qty: 1
+        };
+
+        addToCart(product);
+        
+        // Animazione pulsante
+        const originalText = btn.textContent;
+        btn.textContent = 'Aggiunto! ✓';
+        btn.classList.replace('bg-slate-800', 'bg-emerald-500');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.replace('bg-emerald-500', 'bg-slate-800');
+        }, 1500);
+      });
+
+      grid.dataset.jsInitialized = "true";
+    }
+
+    function addToCart(product) {
+      let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+      const existing = cart.find(item => item.id == product.id);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(product);
+      }
+
+      localStorage.setItem('cart', JSON.stringify(cart));
+      document.dispatchEvent(new CustomEvent('cartUpdated'));
+    }
+
+    document.addEventListener('turbo:load', initProducts);
+  })();
+</script>
+
+<style>
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>

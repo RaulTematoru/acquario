@@ -6,17 +6,8 @@
   </div>
 
   <!-- Navbar -->
-  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20">
-    <div class="navbar-start">
-      <a href="/home" class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /> </svg>
-      </a>
-    </div>
-    <div class="navbar-center">
-      <a href="/home" class="btn btn-ghost text-2xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-700 to-cyan-500 tracking-wide">AcquaDesign</a>
-    </div>
-    <div class="navbar-end"></div>
-  </div>
+  <%= render 'home/navbar' %>
+
 
   <div class="max-w-4xl mx-auto w-full mt-16 z-10 space-y-12">
     <!-- Header -->

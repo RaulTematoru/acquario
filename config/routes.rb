@@ -13,4 +13,6 @@ Rails.application.routes.draw do
   # root "posts#index"
   get "home", to: "home#home"
   get "assistenza", to: "home#assistenza"
+  get "carrello", to: "home#carrello"
+  get "prodotti", to: "home#prodotti"
 end
