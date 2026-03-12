@@ -12,4 +12,5 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   get "home", to: "home#home"
+  get "assistenza", to: "home#assistenza"
 end

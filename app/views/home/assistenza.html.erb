@@ -1,0 +1,163 @@
+<div class="flex flex-col w-full relative p-10 min-h-screen">
+  <!-- Sfondo decorativo -->
+  <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-3xl">
+    <div class="absolute top-20 right-1/4 w-96 h-96 bg-cyan-300/20 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-20 left-1/4 w-[30rem] h-[30rem] bg-blue-500/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Navbar -->
+  <div class="navbar bg-white/60 backdrop-blur-lg shadow-sm rounded-3xl px-6 border border-white/50 z-20">
+    <div class="navbar-start">
+      <a href="/home" class="btn btn-ghost btn-circle text-blue-900 hover:bg-blue-100">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /> </svg>
+      </a>
+    </div>
+    <div class="navbar-center">
+      <a href="/home" class="btn btn-ghost text-2xl font-bold text-transparent bg-clip-text bg-linear-to-r from-blue-700 to-cyan-500 tracking-wide">AcquaDesign</a>
+    </div>
+    <div class="navbar-end"></div>
+  </div>
+
+  <div class="max-w-4xl mx-auto w-full mt-16 z-10 space-y-12">
+    <!-- Header -->
+    <div class="text-center space-y-6 animate-fade-in-up">
+      <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-800 leading-tight">
+        Servizi di <span class="text-transparent bg-clip-text bg-linear-to-r from-cyan-500 to-blue-700">Assistenza Professionale</span>
+      </h1>
+      <p class="text-xl text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
+        Garantiamo la salute e la bellezza del tuo acquario con controlli meticolosi e tecnologie all'avanguardia.
+      </p>
+    </div>
+
+    <!-- Features Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 pt-8">
+      <!-- Feature 1 -->
+      <div class="card bg-white/70 backdrop-blur-md shadow-xl border border-white/60 p-8 rounded-[2.5rem] animate-fade-in-up" style="animation-delay: 0.2s;">
+        <div class="bg-blue-100 w-14 h-14 rounded-2xl flex items-center justify-center text-blue-600 mb-6 shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" /></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-4">Analisi Chimica Completa</h3>
+        <p class="text-slate-600 leading-relaxed font-medium">
+          Dalla misurazione precisa dei <strong>nitriti</strong> (NO2) alla verifica della <strong>durezza carbonatica</strong> (KH), monitoriamo ogni parametro vitale per assicurare un ecosistema in perfetto equilibrio.
+        </p>
+      </div>
+
+      <!-- Feature 2 -->
+      <div class="card bg-white/70 backdrop-blur-md shadow-xl border border-white/60 p-8 rounded-[2.5rem] animate-fade-in-up" style="animation-delay: 0.3s;">
+        <div class="bg-cyan-100 w-14 h-14 rounded-2xl flex items-center justify-center text-cyan-600 mb-6 shadow-inner">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+        </div>
+        <h3 class="text-2xl font-bold text-slate-800 mb-4">Taratura Impianti CO2</h3>
+        <p class="text-slate-600 leading-relaxed font-medium">
+          Ottimizziamo la <strong>taratura dell'impianto di CO2</strong> per garantire una crescita rigogliosa delle tue piante acquatiche, bilanciando accuratamente i livelli per la massima vitalità.
+        </p>
+      </div>
+    </div>
+
+    <!-- Booking Section -->
+    <div id="prenotazione" class="bg-white/70 backdrop-blur-xl shadow-2xl border border-white/60 rounded-[3rem] p-10 lg:p-16 animate-fade-in-up" style="animation-delay: 0.4s;">
+      <div class="max-w-3xl mx-auto space-y-10">
+        <div class="text-center space-y-4">
+          <h2 class="text-4xl font-extrabold text-slate-800">Prenota il tuo Intervento</h2>
+          <p class="text-lg text-slate-600 font-medium">Compila il modulo per richiedere un sopralluogo tecnico o una consulenza personalizzata.</p>
+        </div>
+
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Nome -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700">Nome Completo</span>
+            </label>
+            <input type="text" placeholder="Mario Rossi" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- Email -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700 w-[100px]">Email</span>
+            </label>
+            <input type="email" placeholder="email@example.com" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- Tipo Servizio -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700">Tipo di Servizio</span>
+            </label>
+            <select class="select select-bordered bg-white border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14 font-medium">
+              <option disabled selected>Seleziona un servizio...</option>
+              <option>Analisi Chimica Completa</option>
+              <option>Taratura Impianto CO2</option>
+              <option>Manutenzione Ordinaria</option>
+              <option>Allestimento Nuovo Acquario</option>
+            </select>
+          </div>
+
+          <!-- Via -->
+          <div class="form-control w-full ">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700 ">Via / Indirizzo Intervento</span>
+            </label>
+            <input type="text" placeholder="Via delle Acque, 12" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- Città -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700 w-[100px]">Città</span>
+            </label>
+            <input type="text" placeholder="Milano" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- CAP -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700 w-[100px]">CAP</span>
+            </label>
+            <input type="text" placeholder="20121" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- Data Preferita -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700">Data Preferita</span>
+            </label>
+            <input type="date" class="input input-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-2xl h-14" />
+          </div>
+
+          <!-- Messaggio -->
+          <div class="form-control w-full">
+            <label class="label mb-2">
+              <span class="label-text font-bold text-slate-700 w-[100px]">Note Aggiuntive</span>
+            </label>
+            <textarea class="textarea textarea-bordered bg-white/50 border-slate-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition-all rounded-3xl h-32 text-base font-medium" placeholder="Parlaci del tuo acquario..."></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="md:col-span-2 pt-4">
+            <button type="submit" class="btn w-full bg-linear-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 border-none text-white text-lg font-extrabold rounded-2xl h-16 shadow-lg shadow-blue-500/30 transition-all hover:scale-[1.02] active:scale-[0.98] ">
+              Invia Richiesta di Prenotazione
+            </button>
+            <p class="text-xs text-slate-400 text-center mt-4">Ti risponderemo entro 24 ore lavorative per confermare l'appuntamento.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .animate-fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+</style>
