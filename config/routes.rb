@@ -16,4 +16,5 @@ Rails.application.routes.draw do
   get "carrello", to: "home#carrello"
   get "prodotti", to: "home#prodotti"
   get "guida", to: "home#guida"
+  root "home#home"
 end
