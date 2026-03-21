@@ -1,4 +1,4 @@
-<div class="flex flex-col w-full relative p-6 lg:p-10 min-h-screen">
+<div class="flex flex-col w-full relative p-4 sm:p-6 lg:p-10 min-h-screen">
   <!-- Sfondo decorativo -->
   <div class="absolute inset-0 -z-10 overflow-hidden pointer-events-none rounded-[3rem]">
     <div class="absolute top-40 left-10 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl"></div>
@@ -42,7 +42,7 @@
         <div class="product-card card bg-white shadow-xl hover:shadow-2xl transition-all duration-500 border border-slate-100 rounded-4xl overflow-hidden group animate-fade-in-up" 
              style="animation-delay: <%= 0.1 * i %>s;"
              data-id="<%= p[:id] %>" data-name="<%= p[:name] %>" data-price="<%= p[:price] %>" data-img="<%= p[:img].start_with?('http') ? p[:img] : asset_path(p[:img]) %>">
-          <figure class="h-64 overflow-hidden relative">
+          <figure class="h-48 sm:h-56 lg:h-64 overflow-hidden relative">
             <% if p[:img].start_with?('http') %>
               <img src="<%= p[:img] %>" alt="<%= p[:name] %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
             <% else %>
@@ -52,10 +52,10 @@
           </figure>
           <div class="card-body p-8 space-y-4">
             <div class="flex justify-between items-start">
-              <h3 class="text-xl font-bold text-slate-800 tracking-tight"><%= p[:name] %></h3>
+              <h3 class="text-lg sm:text-xl font-bold text-slate-800 tracking-tight"><%= p[:name] %></h3>
               <span class="text-xl font-black text-blue-600">€ <%= number_with_precision(p[:price], precision: 2) %></span>
             </div>
-            <p class="text-slate-500 text-sm font-medium leading-relaxed text-pretty italic"><%= p[:desc] %></p>
+            <p class="text-slate-500 text-xs sm:text-sm font-medium leading-relaxed text-pretty italic"><%= p[:desc] %></p>
 
 <div class="card-actions pt-4">
               <button class="add-to-cart-btn btn w-full bg-slate-800 hover:bg-blue-600 hover:rounded-2xl text-white border-none rounded-xl h-14 font-extrabold shadow-lg shadow-slate-200 transition-all hover:-translate-y-1">
